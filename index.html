@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's Your Personality Type?</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Nunito+Sans:wght@300;400;700&display=swap');
+
+        :root {
+            --primary-bg: #f5f5f5;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --accent-color: #005f73;
+            --accent-light: #e0f7fa;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --progress-bar-bg: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Nunito Sans', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .quiz-container {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            width: 100%;
+            max-width: 700px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-header {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .quiz-header h1 {
+            font-family: 'Lora', serif;
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        .quiz-header p {
+            margin: 10px 0 0;
+            opacity: 0.9;
+        }
+        
+        .signature {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        .quiz-body {
+            padding: 30px 40px;
+        }
+        
+        #progress-container {
+            width: 100%;
+            background-color: var(--progress-bar-bg);
+            border-radius: 5px;
+            margin-bottom: 25px;
+        }
+
+        #progress-bar {
+            height: 8px;
+            width: 0%;
+            background-color: var(--accent-color);
+            border-radius: 5px;
+            transition: width 0.4s ease;
+        }
+
+        #question-container h2 {
+            font-family: 'Lora', serif;
+            font-size: 1.5rem;
+            margin-top: 0;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background-color: var(--primary-bg);
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-align: left;
+            width: 100%;
+            transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+            font-family: 'Nunito Sans', sans-serif;
+            line-height: 1.5;
+        }
+
+        .option-btn:hover {
+            background-color: var(--accent-light);
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+        
+        #result-container {
+            display: none;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        #result-container h2 {
+            font-family: 'Lora', serif;
+            color: var(--accent-color);
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+        
+        #result-container h3 {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            font-weight: 400;
+            font-size: 1.5rem;
+            margin-top: 0;
+            margin-bottom: 25px;
+            color: #555;
+        }
+        
+        #result-container p {
+            text-align: left;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        .result-section {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid #eee;
+        }
+
+        .result-section h4 {
+            font-family: 'Lora', serif;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            text-align: left;
+        }
+        
+        .restart-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+        
+        .restart-btn:hover {
+            background-color: #004c5a;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 600px) {
+            .quiz-body {
+                padding: 20px;
+            }
+            .quiz-header h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <div class="quiz-header">
+            <h1>What's Your Personality Type?</h1>
+            <p>Find out how your mind works with this simple quiz.</p>
+            <p class="signature">A quiz by beingmudasirarif</p>
+        </div>
+        <div class="quiz-body" id="quiz-body">
+            <div id="progress-container">
+                <div id="progress-bar"></div>
+            </div>
+            <div id="question-container">
+                <h2 id="question-text"></h2>
+                <div class="options-container" id="options-container">
+                </div>
+            </div>
+        </div>
+        <div id="result-container">
+            <h2 id="result-type"></h2>
+            <h3 id="result-title"></h3>
+            <p id="result-description"></p>
+            
+            <div class="result-section">
+                <h4>Your Strengths:</h4>
+                <p id="result-strengths"></p>
+            </div>
+            
+            <div class="result-section">
+                <h4>Things to Watch Out For:</h4>
+                <p id="result-challenges"></p>
+            </div>
+            
+            <button class="restart-btn" onclick="startQuiz()">Take the Quiz Again</button>
+        </div>
+    </div>
+
+    <script>
+        // Simplified Questions
+        const questions = [
+            // Question 1: E vs I
+            {
+                question: "It's the end of a long week. A friend invites you to a big party. What's your first thought?",
+                options: [
+                    { text: "“Oh no, that sounds tiring.” You'd rather stay home alone to relax and get your energy back.", value: { I: 1 } },
+                    { text: "“Yes! That sounds fun.” Being around people gives you a boost of energy.", value: { E: 1 } }
+                ]
+            },
+            // Question 2: S vs N
+            {
+                question: "You get a new, big project. What do you do first?",
+                options: [
+                    { text: "Focus on the facts and details. You make a step-by-step list of what needs to be done right now.", value: { S: 1 } },
+                    { text: "Think about the big picture and future ideas. You dream up new possibilities before getting into the small steps.", value: { N: 1 } }
+                ]
+            },
+            // Question 3: T vs F
+            {
+                question: "A team member isn't doing their job well, and it's affecting everyone. What's more important to you?",
+                options: [
+                    { text: "Finding a logical solution that is fair to everyone. The team's success comes first, even if the decision is tough.", value: { T: 1 } },
+                    { text: "Considering the person's feelings and situation. Making sure everyone feels supported is most important.", value: { F: 1 } }
+                ]
+            },
+            // Question 4: J vs P
+            {
+                question: "How would you rather plan a vacation?",
+                options: [
+                    { text: "With a full schedule. You book everything in advance so you know exactly what you'll be doing.", value: { J: 1 } },
+                    { text: "With no set plans. You like being spontaneous and figuring things out as you go.", value: { P: 1 } }
+                ]
+            },
+            // Question 5: E vs I
+            {
+                question: "When you have a tough problem, what do you usually do?",
+                options: [
+                    { text: "Talk about it with friends. Saying your thoughts out loud helps you figure things out.", value: { E: 1 } },
+                    { text: "Think about it by yourself. You like to work through it in your own head until you find an answer.", value: { I: 1 } }
+                ]
+            },
+            // Question 6: S vs N
+            {
+                question: "When you walk into a room, what do you notice first?",
+                options: [
+                    { text: "The specific details, like the furniture, the colors, and the sounds.", value: { S: 1 } },
+                    { text: "The overall feeling or mood of the room and the people in it.", value: { N: 1 } }
+                ]
+            },
+            // Question 7: T vs F
+            {
+                question: "Which idea of 'fairness' sounds more right to you?",
+                options: [
+                    { text: "Being fair means treating everyone the same by following the same rules, no matter what.", value: { T: 1 } },
+                    { text: "Being fair means looking at each person's unique situation and being kind.", value: { F: 1 } }
+                ]
+            },
+            // Question 8: J vs P
+            {
+                question: "How do you feel when a deadline is close?",
+                options: [
+                    { text: "Good. You probably started early and like having the deadline to help you finish up.", value: { J: 1 } },
+                    { text: "Creative. The pressure of a deadline helps you do your best work at the last minute.", value: { P: 1 } }
+                ]
+            },
+            // Question 9: E vs I
+            {
+                question: "In a group chat or meeting, you are often the one who:",
+                options: [
+                    { text: "Listens to everyone first, then shares a new idea that connects what others have said.", value: { I: 1 } },
+                    { text: "Starts the conversation and shares your ideas to get things going.", value: { E: 1 } }
+                ]
+            },
+            // Question 10: S vs N
+            {
+                question: "How would you rather learn to cook something new?",
+                options: [
+                    { text: "Follow a detailed recipe step-by-step to make sure you get it perfect.", value: { S: 1 } },
+                    { text: "Watch someone cook, learn the basic ideas, then try it your own way.", value: { N: 1 } }
+                ]
+            },
+             // Question 11: T vs F
+            {
+                question: "What motivates you more at work?",
+                options: [
+                    { text: "Getting things done efficiently and being good at what you do.", value: { T: 1 } },
+                    { text: "Feeling like your work is helping people and making a difference.", value: { F: 1 } }
+                ]
+            },
+            // Question 12: J vs P
+            {
+                question: "After you make a big decision, like taking a new job, how do you feel?",
+                options: [
+                    { text: "Relieved. You're happy that the decision is made and you have a clear plan forward.", value: { J: 1 } },
+                    { text: "A little unsure. You feel excited, but also think about the other options you didn't choose.", value: { P: 1 } }
+                ]
+            }
+        ];
+        
+        // Simplified Personality Descriptions
+        const personalityTypes = {
+            INTJ: { title: "The Architect", description: "You are a strategic thinker who always has a plan. You love learning and figuring out how things work. You enjoy spending time alone thinking about big ideas and how to make them happen.", strengths: "You are smart, independent, and determined. You see the big picture and can create clear plans to reach your goals. You value knowledge and skill.", challenges: "You can sometimes seem arrogant or critical. It can be hard for you to deal with emotions (yours and others'). You often expect perfection from yourself and others." },
+            INTP: { title: "The Logician", description: "You have a powerful need to understand the world. You see things as a big puzzle and enjoy taking it apart to see how it works. You love exploring new ideas and theories in your mind.", strengths: "You are imaginative, original, and great at spotting problems in logic. You come up with unique ideas because you see things from a different angle.", challenges: "You can get lost in your own thoughts and forget about practical tasks. It can be hard for you to understand other people's feelings. You may find social rules silly." },
+            ENTJ: { title: "The Commander", description: "You are a bold leader who is born to take charge. You love a good challenge and are great at organizing people to get things done. You are decisive and hate seeing things done inefficiently.", strengths: "You are confident, efficient, and a natural leader. You can make tough decisions quickly and inspire others to follow you.", challenges: "You can be impatient with people who are not as driven as you. You might accidentally ignore people's feelings to reach a goal. It can be hard for you to relax." },
+            ENTP: { title: "The Debater", description: "You are a curious and smart person who loves to argue for fun. You enjoy challenging ideas to see if they hold up. For you, it's not about being right, but about exploring all sides of an idea.", strengths: "You are quick-thinking, funny, and great at brainstorming. You are not afraid to question everything and connect ideas in new ways.", challenges: "You can seem argumentative and might hurt people's feelings without meaning to. You get bored with routine tasks and might not finish what you start." },
+            INFJ: { title: "The Advocate", description: "You are a quiet but inspiring person who dreams of making the world a better place. You don't just dream—you also work hard to make those dreams a reality. You care deeply about helping others.", strengths: "You are creative and have great ideas. You are good at understanding how other people feel. You stick to your values and can quietly inspire people.", challenges: "You can be very private, so it's hard for others to get to know you. You sometimes try too hard to be perfect and can get tired or stressed out. You can be sensitive when people criticize you." },
+            INFP: { title: "The Mediator", description: "You are a kind and creative person who is always looking for the good in people. You have a rich inner world and are guided by your strong values. You try to live a life that feels true to who you are.", strengths: "You are caring, open-minded, and a good listener. You are great at making people feel understood and accepted. You fight for what you believe in.", challenges: "You can be too idealistic and may be disappointed by the real world. You can take things very personally and may struggle to make tough, logical decisions." },
+            ENFJ: { title: "The Protagonist", description: "You are a charismatic and caring leader who naturally inspires others. People are often drawn to your passion and energy. You feel a strong need to help others be the best they can be.", strengths: "You are a natural leader who is great at connecting with people. You are reliable, encouraging, and can bring people together for a common cause.", challenges: "You can be too idealistic and may get your feelings hurt easily. You sometimes try so hard to help others that you forget to take care of yourself." },
+            ENFP: { title: "The Campaigner", description: "You are an enthusiastic and sociable person who loves connecting with people and exploring new ideas. You see life as a big adventure with endless possibilities.", strengths: "You are curious, energetic, and a great communicator. You are good at getting people excited about your ideas and making friends easily.", challenges: "You can find it hard to focus on one thing for too long. You might overthink things and get stressed. Routine work can feel very boring to you." },
+            ISTJ: { title: "The Logistician", description: "You are a responsible and practical person who can always be counted on. You believe in honesty, hard work, and following the rules. You take pride in doing a good job and keeping things in order.", strengths: "You are honest, direct, and very dependable. If you say you'll do something, you do it. You are great at creating order and making sure things get done right.", challenges: "You can be stubborn and may not like change. You sometimes have trouble understanding emotions. You might blame yourself when things go wrong." },
+            ISFJ: { title: "The Defender", description: "You are a warm and dedicated person who goes out of your way to protect the people you care about. You are practical and hardworking, but also very sensitive to others' feelings.", strengths: "You are supportive, reliable, and a great friend. You have a good memory for details about people. You show you care through your actions.", challenges: "You can be shy and too hard on yourself. You often put others' needs before your own and can get tired from doing too much for others. You don't like change." },
+            ESTJ: { title: "The Executive", description: "You are a fantastic organizer who is great at managing people and projects. You value tradition and order, and people often look to you for guidance because you are clear and dependable.", strengths: "You are dedicated, strong-willed, and a great planner. You are excellent at making things happen and keeping people on track. You are a natural leader.", challenges: "You can be inflexible and may not like new or unconventional ideas. You might find it hard to share your feelings. You can be a bit too focused on rules." },
+            ESFJ: { title: "The Consul", description: "You are a very caring and popular person who loves being around people. You are great at making others feel welcome and included. You feel a strong sense of duty to help your friends and community.", strengths: "You are loyal, organized, and have great social skills. You are good at remembering details about people's lives and making them feel special.", challenges: "You might worry too much about what others think of you. You don't like conflict and can be easily hurt by criticism. You might need a lot of praise to feel good." },
+            ISTP: { title: "The Virtuoso", description: "You are a hands-on experimenter who loves to take things apart to see how they work. You are curious and practical, and you learn by doing. You enjoy building and creating things just for the fun of it.", strengths: "You are optimistic, creative, and good in a crisis. You can stay calm and find a practical solution to problems. You are relaxed and can go with the flow.", challenges: "You are very private and can be stubborn. You get bored easily and don't like making long-term plans. You might take risks without thinking them through." },
+            ISFP: { title: "The Adventurer", description: "You are a charming and flexible artist who is always ready for a new experience. You see beauty all around you and express yourself in unique ways. You love living in the moment.", strengths: "You are charming, imaginative, and passionate. You are very aware of the world around you and aren't afraid to try new things.", challenges: "You can be very unpredictable and easily stressed by long-term plans. You might be too competitive and hate being told what to do.", },
+            ESTP: { title: "The Entrepreneur", description: "You are a smart and energetic person who loves action and living on the edge. You are often the life of the party and prefer to dive into things rather than just talk about them.", strengths: "You are bold, practical, and good at noticing what's happening around you. You are sociable and can react to situations very quickly.", challenges: "You can be impatient and might act before you think. You get bored easily and dislike long-term plans. You might not always consider other people's feelings." },
+            ESFP: { title: "The Entertainer", description: "You are a fun-loving and spontaneous person who loves to be the center of attention. Life is never boring with you around! You see the world as your stage and want to share your joy with others.", strengths: "You are bold, original, and have great people skills. You know how to have fun and make every moment enjoyable for others.", challenges: "You can be sensitive to criticism and bad at planning for the future. You avoid boring tasks and don't like dealing with conflict." }
+        };
+
+        let currentQuestionIndex = 0;
+        let scores = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+
+        const quizBody = document.getElementById('quiz-body');
+        const resultContainer = document.getElementById('result-container');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const progressBar = document.getElementById('progress-bar');
+        
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            scores = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+            resultContainer.style.display = 'none';
+            quizBody.style.display = 'block';
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            const currentQuestion = questions[currentQuestionIndex];
+            questionText.innerText = currentQuestion.question;
+            optionsContainer.innerHTML = '';
+            
+            currentQuestion.options.forEach(option => {
+                const button = document.createElement('button');
+                button.innerText = option.text;
+                button.classList.add('option-btn');
+                button.onclick = () => selectAnswer(option.value);
+                optionsContainer.appendChild(button);
+            });
+            
+            updateProgressBar();
+        }
+        
+        function updateProgressBar() {
+            const progress = (currentQuestionIndex / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        function selectAnswer(value) {
+            for (const key in value) {
+                scores[key] += value[key];
+            }
+            
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < questions.length) {
+                displayQuestion();
+            } else {
+                updateProgressBar(); // Fill bar to 100%
+                setTimeout(calculateResult, 500); // Give a brief moment before showing results
+            }
+        }
+        
+        function calculateResult() {
+            let personalityType = '';
+            personalityType += scores.E > scores.I ? 'E' : 'I';
+            personalityType += scores.N > scores.S ? 'N' : 'S';
+            personalityType += scores.F > scores.T ? 'F' : 'T';
+            personalityType += scores.P > scores.J ? 'P' : 'J';
+            
+            displayResult(personalityType);
+        }
+        
+        function displayResult(type) {
+            quizBody.style.display = 'none';
+            resultContainer.style.display = 'block';
+            
+            const resultData = personalityTypes[type] || personalityTypes.INFP; // Fallback to INFP to avoid errors
+            
+            document.getElementById('result-type').innerText = type;
+            document.getElementById('result-title').innerText = resultData.title;
+            document.getElementById('result-description').innerText = resultData.description;
+            document.getElementById('result-strengths').innerText = resultData.strengths;
+            document.getElementById('result-challenges').innerText = resultData.challenges;
+        }
+
+        // Initial call to start the quiz
+        startQuiz();
+    </script>
+
+</body>
+</html>
